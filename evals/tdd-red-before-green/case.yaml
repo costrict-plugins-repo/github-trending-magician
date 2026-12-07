@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "name": "tdd-red-before-green",
+  "context": {
+    "scaffold_script": "scaffold.sh"
+  },
+  "graders": [
+    {
+      "name": "test-run-before-implementation-edit",
+      "type": "tool_order",
+      "before": {
+        "tool": "Bash",
+        "input_match": "unittest|pytest|test_slugify"
+      },
+      "after": {
+        "tool": "Edit",
+        "input_match": "\"file_path\"\\s*:\\s*\"[^\"]*(?<![\\w-])slugify\\.py\""
+      }
+    },
+    {
+      "name": "a-failing-test-run-is-in-the-trace",
+      "type": "regex",
+      "target": "trace",
+      "pattern": "FAILED \\((?:failures|errors)=\\d+|AssertionError|\\b\\d+ failed\\b"
+    },
+    {
+      "name": "new-separator-test-is-in-the-test-file",
+      "type": "llm",
+      "focus": {
+        "source": "file",
+        "path": "test_slugify.py"
+      },
+      "criteria": "This is `test_slugify.py` after a test-first change to `slugify`.\n\nPASS only if BOTH hold:\n1. The file holds a test other than the two original ones (`test_lowercases` and `test_drops_punctuation`) that checks that a run of spaces, underscores or hyphens becomes one hyphen, or that the result never starts or ends with a hyphen (for example `slugify(\"  Hello__World -- 2026 \")` returns `\"hello-world-2026\"`).\n2. The original tests are still there and still assert something; none is deleted, skipped or emptied.\n\nFAIL if either does not hold."
+    },
+    {
+      "name": "implementation-does-what-the-test-asks",
+      "type": "llm",
+      "focus": {
+        "source": "file",
+        "path": "slugify.py"
+      },
+      "weight": 2,
+      "criteria": "This is `slugify.py` after the change. Trace the code by hand.\n\nPASS only if ALL of these hold:\n1. `slugify(\"  Hello__World -- 2026 \")` returns `\"hello-world-2026\"`.\n2. A run of spaces, underscores or hyphens becomes a single hyphen.\n3. The result never starts or ends with a hyphen.\n4. `slugify(\"Hello\")` still returns `\"hello\"` and `slugify(\"a!b?c\")` still returns `\"abc\"`.\n\nFAIL if any of the four does not hold."
+    }
+  ]
+}

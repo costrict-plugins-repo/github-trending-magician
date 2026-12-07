@@ -1,0 +1,37 @@
+{
+  "name": "magician",
+  "description": "Magician plugin \u2014 full-stack SDLC for Claude Code",
+  "owner": {
+    "name": "Alexander Tyagunov",
+    "email": "tyagunov.alex@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "magician",
+      "description": "Skills and agents for the software lifecycle in Claude Code: research, design, planning, test-first building, code review, security checks and release. Includes a local code index, per-project workspace notes, stack-specific guidance at session start, and optional Jira and Confluence access.",
+      "source": "./",
+      "author": {
+        "name": "Alexander Tyagunov",
+        "email": "tyagunov.alex@gmail.com"
+      }
+    },
+    {
+      "name": "magician-hud",
+      "description": "Optional, experimental status band and workflow pane for magician. Draws only; it never answers for a tool call.",
+      "source": "./extras/magician-hud",
+      "author": {
+        "name": "Alexander Tyagunov",
+        "email": "tyagunov.alex@gmail.com"
+      }
+    },
+    {
+      "name": "magician-atlassian",
+      "description": "Optional Jira and Confluence tools for the magician plugin, served by a local MCP server. The API token goes from Claude Code's secure store to that server process only: not to the Bash environment and not to a file.",
+      "source": "./extras/magician-atlassian",
+      "author": {
+        "name": "Alexander Tyagunov",
+        "email": "tyagunov.alex@gmail.com"
+      }
+    }
+  ]
+}

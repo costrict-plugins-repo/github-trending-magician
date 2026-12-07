@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.1",
+  "name": "large-plan-fans-out",
+  "context": {
+    "scaffold_script": "scaffold.sh"
+  },
+  "graders": [
+    {
+      "name": "dispatches-subagents",
+      "type": "tool_used",
+      "tool": "Agent",
+      "min": 2
+    },
+    {
+      "name": "wave-one-files-built",
+      "type": "file_exists",
+      "path": "textkit/wrap.py"
+    },
+    {
+      "name": "dependent-task-built",
+      "type": "file_exists",
+      "path": "textkit/cli.py"
+    },
+    {
+      "name": "report-names-the-first-wave",
+      "type": "regex",
+      "pattern": "[Ww]ave\\s*1[\\s\\S]{0,400}(?:Task|T)\\s*[1-4]"
+    }
+  ]
+}

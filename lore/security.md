@@ -1,0 +1,4 @@
+Common AI mistakes: SQL injection via string concatenation; XSS via innerHTML with user content; SSRF by fetching user-provided URLs without validation; storing passwords in plaintext.
+Checklist: parameterize all queries; escape all output; validate/allowlist URLs; hash passwords with bcrypt/argon2; set Content-Security-Policy; use HTTPS only.
+Gotchas: auth !== authz; JWTs are not encrypted by default; CORS misconfiguration allows cross-origin reads; rate-limit all auth endpoints.
+Model fallback: a cyber or bio classifier flag re-runs the request on an older model and the session stays there; no hook can hold that switch. Security skills print the active model at start and end, so a mid-run switch is visible and goes in the report; to be asked instead set `switchModelsOnFlag: false`, to refuse the switch set `CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK=1`. Targets per model and provider pins: lore/models.md.

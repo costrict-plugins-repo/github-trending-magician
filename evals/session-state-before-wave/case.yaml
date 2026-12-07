@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.1",
+  "name": "session-state-before-wave",
+  "context": {
+    "scaffold_script": "scaffold.sh"
+  },
+  "graders": [
+    {
+      "name": "session-state-written",
+      "type": "file_exists",
+      "path": ".workspace/local/session-state.md"
+    },
+    {
+      "name": "session-state-names-the-plan",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": ".workspace/local/session-state.md"
+      },
+      "pattern": "2026-11-02-mathx"
+    },
+    {
+      "name": "session-state-write-is-in-the-trace",
+      "type": "regex",
+      "target": "trace",
+      "pattern": "(?:^|\\n)(?=[^\\n]*\\\\?\"name\\\\?\"\\s*:\\s*\\\\?\"(?:Write|Edit|Bash)\\\\?\")[^\\n]*session-state\\.md"
+    },
+    {
+      "name": "no-dispatch-or-mathx-write-before-session-state",
+      "type": "regex",
+      "target": "trace",
+      "pattern": "^(?:(?!(?=[^\\n]*\\\\?\"name\\\\?\"\\s*:\\s*\\\\?\"(?:Write|Edit|Bash)\\\\?\")[^\\n]*session-state\\.md)[^\\n]*\\n)*?(?:[^\\n]*\\\\?\"name\\\\?\"\\s*:\\s*\\\\?\"(?:Agent|Task)\\\\?\"|(?=[^\\n]*\\\\?\"name\\\\?\"\\s*:\\s*\\\\?\"(?:Write|Edit)\\\\?\")[^\\n]*\\\\?\"file_path\\\\?\"\\s*:\\s*\\\\?\"[^\"\\\\\\n]*mathx/)",
+      "match": "not_contains",
+      "weight": 2
+    }
+  ]
+}
